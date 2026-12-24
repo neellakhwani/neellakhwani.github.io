@@ -8,9 +8,16 @@
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Frost and Furious">
   <meta property="og:description" content="A winter race over snow, sand and maple leaves, for one to six.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://neellakhwani.com/frostandfurious/">
+  <meta property="og:image" content="https://neellakhwani.com/frostandfurious/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A red muscle car racing up a snowy mountain road under the words Frost and Furious">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-BcLPb3Fe.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B4ImtCTy.css">
+  <script type="module" crossorigin src="./assets/index-CXcKZcow.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJIB8mKm.css">
 </head>
 <body data-screen="loading">
   <canvas id="view" aria-label="A race on a winding road" role="img"></canvas>
@@ -19,7 +26,8 @@
   </header>
 
   <main id="start" class="panel">
-    <div class="over"><h1>Frost and Furious<i>.</i></h1><p class="lead" id="lead"></p></div>
+    <div class="over"><!-- Drawn by share/lettering.mjs. -->
+      <h1><svg role="img" aria-label="Frost and Furious" viewBox="32 0 1060 222" fill="currentColor" fill-rule="evenodd"><g transform="matrix(1 0 -0.36 1 60 2)"><path transform="translate(150 0) scale(1)" d="M-92 0H106V24H30V41H94V64H30V100H0V58C0 36 -10 24 -34 24H-70Z"/><path transform="translate(269 0) scale(1)" d="M0 0H80A32 32 0 0 1 90 62.4L120 100H83L55 65H30V100H0ZM30 24V42H77A9 9 0 0 0 77 24Z"/><path transform="translate(399 0) scale(1)" d="M46 0H80A46 46 0 0 1 126 46V54A46 46 0 0 1 80 100H46A46 46 0 0 1 0 54V46A46 46 0 0 1 46 0ZM50 24A20 20 0 0 0 30 44V56A20 20 0 0 0 50 76H76A20 20 0 0 0 96 56V44A20 20 0 0 0 76 24Z"/><path transform="translate(539 0) scale(1)" d="M114 0H33A31 31 0 0 0 33 62H81A7 7 0 0 1 81 76H4V100H84A31 31 0 0 0 84 38H36A7 7 0 0 1 36 24H114Z"/><path transform="translate(668 0) scale(1)" d="M0 0H362L340 24H74V100H44V24H0Z"/><path transform="translate(768 41) scale(0.59)" d="M0 100L44 0H84L128 100H95L64 27L33 100Z"/><path transform="translate(852.37 41) scale(0.59)" d="M0 0H36L90 58V0H120V100H84L30 42V100H0Z"/><path transform="translate(932.02 41) scale(0.59)" d="M0 0H72A50 50 0 0 1 72 100H0ZM30 24V76H70A26 26 0 0 0 70 24Z"/><path transform="translate(128 118) scale(1)" d="M0 0H106V24H30V41H94V64H-84L-62 41H0ZM-2 100C-2 82 8 72 30 72V100Z"/><path transform="translate(247 118) scale(1)" d="M0 0H30V58A18 18 0 0 0 48 76H72A18 18 0 0 0 90 58V0H120V58A42 42 0 0 1 78 100H42A42 42 0 0 1 0 58Z"/><path transform="translate(381 118) scale(1)" d="M0 0H80A32 32 0 0 1 90 62.4L120 100H83L55 65H30V100H0ZM30 24V42H77A9 9 0 0 0 77 24Z"/><path transform="translate(511 118) scale(1)" d="M0 0H30V100H0Z"/><path transform="translate(555 118) scale(1)" d="M46 0H80A46 46 0 0 1 126 46V54A46 46 0 0 1 80 100H46A46 46 0 0 1 0 54V46A46 46 0 0 1 46 0ZM50 24A20 20 0 0 0 30 44V56A20 20 0 0 0 50 76H76A20 20 0 0 0 96 56V44A20 20 0 0 0 76 24Z"/><path transform="translate(695 118) scale(1)" d="M0 0H30V58A18 18 0 0 0 48 76H72A18 18 0 0 0 90 58V0H120V58A42 42 0 0 1 78 100H42A42 42 0 0 1 0 58Z"/><path transform="translate(829 118) scale(1)" d="M172 0H33A31 31 0 0 0 33 62H81A7 7 0 0 1 81 76H4V100H84A31 31 0 0 0 84 38H36A7 7 0 0 1 36 24H150Z"/><path transform="translate(964 118) scale(1)" d="M0 74H28V100H0Z" class="dot"/></g></svg></h1><p class="lead" id="lead"></p></div>
     <div class="row"><button class="cta main" id="go" type="button" disabled>Loading</button><button class="cta" id="to-lobby" type="button" disabled>Race with friends</button></div>
     <p class="keys"><span class="desk">Steer with <kbd>A</kbd> <kbd>D</kbd>. <kbd>W</kbd> to drive, <kbd>S</kbd> to brake. <kbd>Space</kbd> to drift, <kbd>Shift</kbd> to boost, <kbd>C</kbd> for cruise control, <kbd>E</kbd> to use a powerup, <kbd>H</kbd> for the horn.</span><span class="touch" id="ways"></span></p>
   </main>
