@@ -9,8 +9,8 @@
   <meta property="og:title" content="The Next Peak">
   <meta property="og:description" content="A snowy race to the summit.">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-BNTI8AH6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-HicuXPUb.css">
+  <script type="module" crossorigin src="./assets/index-DIR3Sqeq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-gP037Ifx.css">
 </head>
 <body data-screen="loading">
   <canvas id="view" aria-label="A car driving up a snowy mountain road" role="img"></canvas>
@@ -21,14 +21,21 @@
   <main id="start" class="panel">
     <div class="over"><h1>The Next Peak<i>.</i></h1><p class="lead" id="lead">A snowy race to the summit.</p></div>
     <button id="go" type="button" disabled>Loading the mountain</button>
-    <div class="row"><button class="cta" id="to-lobby" type="button" disabled>Race friends</button><button class="cta" id="to-tree" type="button" disabled>Leaderboard</button><button class="cta" id="swap" type="button" disabled></button></div>
-    <p class="keys"><span class="desk">Steer with <kbd>A</kbd> <kbd>D</kbd>. <kbd>W</kbd> to drive, <kbd>S</kbd> to brake. <kbd>Space</kbd> to drift, <kbd>Shift</kbd> to boost, <kbd>C</kbd> for cruise control, <kbd>H</kbd> for the horn.</span><span class="touch" id="ways"></span></p>
+    <div class="row"><button class="cta" id="to-lobby" type="button" disabled>Race friends</button><button class="cta" id="to-tree" type="button" disabled>Leaderboard</button></div>
+    <p class="keys"><span class="desk">Steer with <kbd>A</kbd> <kbd>D</kbd>. <kbd>W</kbd> to drive, <kbd>S</kbd> to brake. <kbd>Space</kbd> to drift, <kbd>Shift</kbd> to boost, <kbd>C</kbd> for cruise control, <kbd>E</kbd> to use a powerup, <kbd>H</kbd> for the horn.</span><span class="touch" id="ways"></span></p>
   </main>
+
+  <section id="garage" class="panel" aria-label="Choose your car">
+    <h2>Choose your car</h2>
+    <div id="rides" role="radiogroup" aria-label="Car"></div>
+    <p class="note">Both steer the same and top out at 200 km/h.</p>
+    <div class="row"><button class="primary" id="take" type="button"></button><button class="plain" id="ungarage" type="button">Back</button></div>
+  </section>
 
   <section id="lobby" class="panel" aria-label="Race lobby">
     <h2>Race friends</h2><p class="lead" id="lobby-note" role="status"></p>
     <ul id="seats"></ul>
-    <div class="row"><label for="nick">Your name<input id="nick" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><button class="cta" id="lobby-car" type="button"></button></div>
+    <div class="row"><label for="nick">Your name<input id="nick" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><button class="cta" id="lobby-car" type="button">Change car</button></div>
     <div class="row"><button class="primary" id="set" type="button"></button><button class="cta" id="invite" type="button">Copy invite link</button><button class="plain" id="leave" type="button">Leave</button></div>
     <p class="note" id="invite-note" role="status"></p>
   </section>
@@ -42,11 +49,12 @@
     <p class="speed"><b id="kmh">0</b> km/h</p>
   </div>
   <p id="tap" aria-hidden="true"></p>
+  <button id="use" type="button" hidden></button>
   <div id="pedals"><button id="boost" type="button" data-pedal="boost">Boost</button><button type="button" data-pedal="drift">Drift</button></div>
   <p id="hint" role="status"></p>
   <p id="pop" aria-hidden="true"></p>
 
-  <section id="paused" class="panel" aria-label="Paused"><h2 id="paused-title">Paused</h2><p class="lead" id="paused-note"></p><div class="row"><button id="resume" class="primary" type="button">Keep driving</button><button id="restart" class="plain" type="button">Start again</button></div><div id="setup"><div class="rack"><h3>Steer with</h3><button class="chip" id="by-tilt" type="button">Tilt</button><button class="chip" id="by-stick" type="button">Joystick</button></div><div class="rack"><h3>Cruise control</h3><button class="chip" id="cruise-on" type="button">On</button><button class="chip" id="cruise-off" type="button">Off</button></div><p class="note" id="setup-note" role="status"></p></div></section>
+  <section id="paused" class="panel" aria-label="Paused"><h2 id="paused-title">Paused</h2><p class="lead" id="paused-note"></p><div class="row"><button id="resume" class="primary" type="button">Keep driving</button><button id="restart" class="plain" type="button">Start again</button><button id="swap" class="plain" type="button">Change car</button></div><div id="setup"><div class="rack"><h3>Steer with</h3><button class="chip" id="by-tilt" type="button">Tilt</button><button class="chip" id="by-stick" type="button">Joystick</button></div><div class="rack"><h3>Cruise control</h3><button class="chip" id="cruise-on" type="button">On</button><button class="chip" id="cruise-off" type="button">Off</button></div><p class="note" id="setup-note" role="status"></p></div></section>
 
   <section id="end" class="panel" aria-label="Summit">
     <p id="verdict"></p><h2 id="result"></h2><p class="lead" id="haul"></p>
@@ -56,7 +64,7 @@
 
   <section id="tree" aria-label="Leaderboard">
     <div id="board"><header><h2>Leaderboard</h2><p id="board-note" class="note"></p></header><ol id="rows"></ol></div>
-    <div id="deck"><div id="card" role="status"></div><div class="row"><button id="again" class="primary" type="button">Drive again</button><button id="share" class="plain" type="button">Challenge a friend</button><button id="find" class="plain" type="button">Find mine</button><button id="list" class="plain" type="button" aria-expanded="false">Show the list</button></div><p class="note" id="how"></p></div>
+    <div id="deck"><div id="card" role="status"></div><div class="row"><button id="again" class="primary" type="button">Drive again</button><button id="share" class="plain" type="button">Challenge a friend</button><button id="change" class="plain" type="button">Change car</button><button id="find" class="plain" type="button">Find mine</button><button id="list" class="plain" type="button" aria-expanded="false">Show the list</button></div><p class="note" id="how"></p></div>
   </section>
   <div id="fade"></div>
   <noscript>This drive needs JavaScript.</noscript>
