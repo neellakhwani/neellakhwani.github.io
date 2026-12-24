@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Frost and Furious. A winter race for one to six</title>
+  <meta name="description" content="Race over a snowy peak, a sunset coast and a maple pass, alone or with up to five friends.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Frost and Furious">
+  <meta property="og:description" content="A winter race over snow, sand and maple leaves, for one to six.">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-BcLPb3Fe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B4ImtCTy.css">
+</head>
+<body data-screen="loading">
+  <canvas id="view" aria-label="A race on a winding road" role="img"></canvas>
+  <header class="top">
+    <div class="tools"><button id="cruise-key" type="button" aria-pressed="false">Cruise</button><button id="horn" type="button">Horn</button><button id="sound" type="button" aria-pressed="true">Sound on</button><button id="pause" type="button">Pause</button></div>
+  </header>
+
+  <main id="start" class="panel">
+    <div class="over"><h1>Frost and Furious<i>.</i></h1><p class="lead" id="lead"></p></div>
+    <div class="row"><button class="cta main" id="go" type="button" disabled>Loading</button><button class="cta" id="to-lobby" type="button" disabled>Race with friends</button></div>
+    <p class="keys"><span class="desk">Steer with <kbd>A</kbd> <kbd>D</kbd>. <kbd>W</kbd> to drive, <kbd>S</kbd> to brake. <kbd>Space</kbd> to drift, <kbd>Shift</kbd> to boost, <kbd>C</kbd> for cruise control, <kbd>E</kbd> to use a powerup, <kbd>H</kbd> for the horn.</span><span class="touch" id="ways"></span></p>
+  </main>
+
+  <section id="garage" class="panel" aria-label="Choose your ride">
+    <h2>Choose your ride</h2>
+    <div id="maps" class="maps" role="radiogroup" aria-label="Map"></div>
+    <div class="stage"><button id="ride-back" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button id="ride-on" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+    <div id="ride" aria-live="polite"><div><b></b><p></p></div><ul></ul></div>
+    <div id="rides" role="radiogroup" aria-label="Ride"></div>
+    <div class="row"><button class="primary" id="take" type="button"></button><button class="plain" id="ungarage" type="button">Back</button></div>
+  </section>
+
+  <section id="lobby" class="panel" aria-label="Race lobby">
+    <h2>Race with friends</h2><p class="lead" id="lobby-note" role="status"></p>
+    <div id="lobby-maps" class="maps" role="radiogroup" aria-label="Map"></div>
+    <ul id="seats"></ul>
+    <button id="fill" type="button" role="switch" aria-checked="false"><i></i>Fill empty seats with bots</button>
+    <div class="row"><label for="nick">Your name<input id="nick" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><button class="cta" id="lobby-car" type="button">Change ride</button></div>
+    <div class="row"><button class="primary" id="set" type="button"></button><button class="cta" id="invite" type="button">Copy invite link</button><button class="plain" id="leave" type="button">Leave</button></div>
+    <p class="note" id="invite-note" role="status"></p>
+  </section>
+
+  <div id="hud" aria-hidden="true">
+    <div class="climb"><div id="map"></div><p><b id="alt">0</b> <span id="alt-unit">m</span></p></div>
+    <p class="health" id="health"><span><b id="hp">100</b>%</span><i><em></em></i></p>
+    <div class="race"><b id="time">0:00.0</b><p><span id="gap"></span></p></div>
+    <p class="nitro"><span>Boost</span><i><em id="nitro"></em></i></p>
+    <p id="cruise"></p>
+    <div class="speed" id="dial"><p><b id="kmh">0</b><span>km/h</span></p></div>
+  </div>
+  <p id="tap" aria-hidden="true"></p>
+  <button id="use" type="button" hidden></button>
+  <div id="pedals"><button id="boost" type="button" data-pedal="boost">Boost</button><button type="button" data-pedal="drift">Drift</button></div>
+  <p id="hint" role="status"></p>
+  <p id="pop" aria-hidden="true"></p>
+
+  <section id="paused" class="panel" aria-label="Paused"><h2 id="paused-title">Paused</h2><p class="lead" id="paused-note"></p><div class="row"><button id="resume" class="primary" type="button">Keep driving</button><button id="restart" class="plain" type="button">Start again</button><button id="swap" class="plain" type="button">Change ride</button><button id="quit" class="plain" type="button">Main menu</button></div><div id="setup"><div class="rack"><h3>Steer with</h3><button class="chip" id="by-tilt" type="button">Tilt</button><button class="chip" id="by-stick" type="button">Joystick</button></div><div class="rack"><h3>Cruise control</h3><button class="chip" id="cruise-on" type="button">On</button><button class="chip" id="cruise-off" type="button">Off</button></div><p class="note" id="setup-note" role="status"></p></div></section>
+
+  <section id="end" class="panel" aria-label="Finish">
+    <p id="verdict"></p><h2 id="result"></h2><p class="lead" id="haul"></p>
+    <ol id="places"></ol>
+    <div class="row with"><button id="to-room" class="primary" type="button">Back to the lobby</button></div>
+    <div class="row alone"><button id="again" class="primary" type="button">Race again</button><button id="change" class="plain" type="button">Change ride</button><button id="menu" class="plain" type="button">Main menu</button></div>
+  </section>
+
+  <div id="fade"></div>
+  <noscript>This drive needs JavaScript.</noscript>
+</body>
+</html>
