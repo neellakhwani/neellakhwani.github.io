@@ -4,14 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d3b5c">
-  <meta name="description" content="Paper planes, one garden, up to six friends.">
+  <meta name="description" content="Paper plane dogfights for up to six friends.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fold &amp; Fury">
   <title>Fold &amp; Fury</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 29 28 16 22 3 28z' fill='%23f0483e'/><path d='M16 2v20L3 28z' fill='%23ffb81f'/></svg>">
-  <script type="module" crossorigin src="./assets/index-Bj1-m8ax.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ClvBwklv.css">
+  <script type="module" crossorigin src="./assets/index-CxnRq0S7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-sEEetpNl.css">
 </head>
 <body data-screen="home">
   <canvas id="view" aria-hidden="true"></canvas>
+
+  <button id="full" class="round" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <dialog id="full-guide">
+    <h2>Full screen on iPhone</h2>
+    <p>iPhone browsers only hide their bars for games opened from the Home Screen.</p>
+    <ol><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Open Fold &amp; Fury from its new icon and join with the room code.</li></ol>
+    <button id="full-ok" class="btn primary">Got it</button>
+  </dialog>
 
   <main id="home" class="screen">
     <h1>Fold <em>&amp;</em> Fury</h1>
@@ -52,7 +66,7 @@
         <button id="start" class="btn primary">Start flight</button>
       </div>
       <p id="lobby-msg" class="msg" role="status"></p>
-      <button id="leave" class="link">Leave room</button>
+      <div class="links"><button id="leave" class="link">Leave room</button><button id="full-lobby" class="link">Full screen</button></div>
     </section>
   </main>
 
@@ -64,7 +78,9 @@
     <div id="warn" hidden>Pull up</div>
     <div id="reticle" hidden><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 4v9M24 35v9M4 24h9M35 24h9"/></svg></div>
     <canvas id="ink" aria-hidden="true"></canvas>
+    <div id="taped" hidden></div>
     <div id="hurt"></div>
+    <div id="effect" role="status"></div>
     <div id="flash"></div>
     <div id="alert" role="status"></div>
     <ol id="board" aria-label="Scores"></ol>
@@ -84,6 +100,7 @@
       <button id="fire" class="trigger" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>
     </div>
     <div class="corner">
+      <button id="full-fly" class="round" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
       <button id="center" class="round" aria-label="Recentre tilt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></button>
       <button id="gear" class="round" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
     </div>
