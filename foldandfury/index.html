@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f86ee">
+  <meta name="description" content="Paper planes, one garden, up to six friends.">
+  <title>Fold &amp; Fury</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 29 28 16 22 3 28z' fill='%23f0483e'/><path d='M16 2v20L3 28z' fill='%23ffb81f'/></svg>">
+  <script type="module" crossorigin src="./assets/index-B9fhVsUW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CxidUPtl.css">
+</head>
+<body data-screen="home">
+  <canvas id="view" aria-hidden="true"></canvas>
+
+  <main id="home" class="screen">
+    <h1>Fold <em>&amp;</em> Fury</h1>
+    <form id="entry" class="sheet" autocomplete="off">
+      <label for="name">Your name</label>
+      <input id="name" maxlength="12" placeholder="What friends call you" enterkeyhint="done">
+      <button type="button" id="create" class="btn primary">Create room</button>
+      <div class="join">
+        <label for="code">Or join with a code</label>
+        <input id="code" maxlength="4" placeholder="ABCD" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+        <button type="submit" id="join" class="btn">Join room</button>
+      </div>
+      <p id="home-msg" class="msg" role="status"></p>
+    </form>
+  </main>
+
+  <main id="lobby" class="screen">
+    <section class="sheet ticket">
+      <div class="code-row">
+        <div><span class="cap">Room code</span><strong id="room-code"></strong></div>
+        <canvas id="qr" width="1" height="1" role="img" aria-label="QR code to join this room"></canvas>
+      </div>
+      <button id="share" class="btn">Share invite</button>
+      <ul id="players"></ul>
+    </section>
+    <section class="sheet setup">
+      <h2>Pick your plane</h2>
+      <div id="designs" role="radiogroup" aria-label="Plane"></div>
+      <h2>Steering</h2>
+      <div class="steer">
+        <button id="tilt" class="btn" aria-pressed="false">Enable motion controls</button>
+        <button id="touch" class="btn" aria-pressed="true">Touch</button>
+      </div>
+      <p id="steer-msg" class="msg" role="status"></p>
+      <div class="go">
+        <button id="ready" class="btn ready"></button>
+        <button id="start" class="btn primary">Start flight</button>
+      </div>
+      <p id="lobby-msg" class="msg" role="status"></p>
+      <button id="leave" class="link">Leave room</button>
+    </section>
+  </main>
+
+  <main id="flight" class="screen">
+    <div id="pad"></div>
+    <div id="knob" hidden><i></i></div>
+    <div id="tags" aria-hidden="true"></div>
+    <div id="reticle" hidden><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 4v9M24 35v9M4 24h9M35 24h9"/></svg></div>
+    <div id="hurt"></div>
+    <ol id="board" aria-label="Scores"></ol>
+    <div id="clock"><b id="time"></b><span id="phase"></span></div>
+    <div id="feed" role="status"></div>
+    <div id="banner" role="alert"></div>
+    <div id="spectate"><p>Watching <b id="watched"></b></p><button id="next" class="btn">Next plane</button></div>
+    <div id="vitals">
+      <div class="gun"><span id="gun-icon"></span><b id="gun-name"></b><span id="gun-ammo"></span></div>
+      <div class="bar hp" role="img" aria-label="Health"><i id="hp"></i><span id="hp-text"></span></div>
+      <div class="bar boost" role="img" aria-label="Boost"><i id="boost-level"></i><span>Boost</span></div>
+    </div>
+    <div id="triggers">
+      <button id="boost" class="trigger" aria-label="Boost"><svg viewBox="0 0 24 24"><path d="M5 13l7-7 7 7M5 20l7-7 7 7"/></svg></button>
+      <button id="swap" class="trigger" aria-label="Switch weapon"><svg viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button>
+      <button id="fire" class="trigger" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>
+    </div>
+    <div class="corner">
+      <button id="center" class="round" aria-label="Recentre tilt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></button>
+      <button id="gear" class="round" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+    </div>
+    <div id="count" role="status"></div>
+    <div id="toast" role="status"></div>
+    <dialog id="settings">
+      <h2>Settings</h2>
+      <button id="recal" class="btn">Recentre tilt</button>
+      <label class="row">Sensitivity <input id="sens" type="range" min="0.6" max="1.8" step="0.1"></label>
+      <label class="row">Invert climb and dive <input id="invert" type="checkbox"></label>
+      <label class="row">Sound <input id="sound" type="checkbox"></label>
+      <p class="row">Response time <b id="ping"></b></p>
+      <div class="go">
+        <button id="land" class="btn">End flight for all</button>
+        <button id="quit" class="btn">Leave room</button>
+        <button id="resume" class="btn primary">Keep flying</button>
+      </div>
+    </dialog>
+    <div id="rotate"><svg viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="44" rx="4"/><path d="M8 40a26 26 0 0 0 16 18M8 40l-3 8M8 40l8 3"/></svg><p>Turn your phone sideways to fly</p></div>
+  </main>
+
+  <main id="results" class="screen">
+    <section class="podium"><div id="win-plane"></div><h1 id="win-title"></h1><p id="win-note"></p></section>
+    <section class="sheet">
+      <ol id="ranks"></ol>
+      <p id="again-msg" class="msg" role="status"></p>
+      <div class="go">
+        <button id="again" class="btn primary">Rematch</button>
+        <button id="again-start" class="btn">Start now</button>
+        <button id="to-lobby" class="btn">Back to lobby</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="offline" role="alert" hidden>Reconnecting…</div>
+</body>
+</html>
