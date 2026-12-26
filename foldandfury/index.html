@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Fold &amp; Fury">
   <title>Fold &amp; Fury</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 29 28 16 22 3 28z' fill='%23f0483e'/><path d='M16 2v20L3 28z' fill='%23ffb81f'/></svg>">
-  <script type="module" crossorigin src="./assets/index-DS-BEZYC.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-sEEetpNl.css">
+  <script type="module" crossorigin src="./assets/index-nF_YqPzY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BhPvlqSl.css">
 </head>
 <body data-screen="home">
   <canvas id="view" aria-hidden="true"></canvas>
@@ -55,7 +55,7 @@
       <h2>Pick your plane</h2>
       <div id="designs" role="radiogroup" aria-label="Plane"></div>
       <p class="picked"><b id="design-name"></b> <span id="design-made"></span></p>
-      <h2>Steering</h2>
+      <div class="map" role="group" aria-label="Map"><button id="map-prev" class="btn" aria-label="Previous map">&#8249;</button><div aria-live="polite"><b id="map-name"></b><small id="map-note"></small></div><button id="map-next" class="btn" aria-label="Next map">&#8250;</button></div>
       <div class="steer">
         <button id="tilt" class="btn" aria-pressed="false">Enable motion controls</button>
         <button id="touch" class="btn" aria-pressed="true">Touch</button>
@@ -80,6 +80,7 @@
     <canvas id="ink" aria-hidden="true"></canvas>
     <div id="taped" hidden></div>
     <div id="hurt"></div>
+    <div id="traded"></div>
     <div id="effect" role="status"></div>
     <div id="flash"></div>
     <div id="alert" role="status"></div>
